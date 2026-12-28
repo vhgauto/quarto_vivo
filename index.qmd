@@ -4,6 +4,7 @@ format:
   html:
     embed-resources: true
     link-external-newwindow: true
+    lang: es
 engine: knitr
 filters:
   - webr
@@ -11,6 +12,7 @@ webr:
   packages: 
     - ggplot2
     - terra
+date: last-modified
 ---
 
 # webr
