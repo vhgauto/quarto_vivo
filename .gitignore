@@ -2,3 +2,7 @@ _*.qmd
 /.quarto/
 **/*.quarto_ipynb
 .*
+_extensions
+/.quarto/
+/_site/
+/docs/
