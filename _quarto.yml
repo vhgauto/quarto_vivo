@@ -1,6 +1,7 @@
 project:
   title: "quarto_vivo"
   type: website
+  output-dir: docs
   resources:
     # - datos/caudales.csv         # archivos sueltos
     - datos/*         # directorio
