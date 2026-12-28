@@ -1,3 +1,4 @@
 _*.qmd
 /.quarto/
 **/*.quarto_ipynb
+.*
