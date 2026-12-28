@@ -1,0 +1,66 @@
+---
+title: webR in Quarto HTML Documents
+format: 
+  html:
+    embed-resources: true
+    link-external-newwindow: true
+engine: knitr
+filters:
+  - webr
+webr:
+  packages: 
+    - ggplot2
+    - terra
+---
+
+# webr
+
+This is a webR-enabled code cell in a Quarto HTML document.
+
+<https://quarto-webr.thecoatlessprofessor.com/>
+
+```{webr-r}
+fit <- lm(mpg ~ am, data = mtcars)
+
+summary(fit)
+```
+
+## terra
+
+Descargo archivos.
+
+```{webr-r}
+download.file(
+  "https://raw.githubusercontent.com/vhgauto/2026-Escuela-de-Primavera/refs/heads/main/tp_clorofila/vectores/san_roque.geojson",
+  "san_roque.geojson"
+)
+download.file(
+  "https://raw.githubusercontent.com/vhgauto/2026-Escuela-de-Primavera/refs/heads/main/tp_clorofila/datos/clorofila.csv",
+  "clorofila.csv"
+)
+```
+
+Inicio paquetes.
+
+```{webr-r}
+library("ggplot2")
+library("terra")
+```
+
+Grafico figura.
+
+```{webr-r}
+library("ggplot2")
+d <- read.csv("clorofila.csv")
+ggplot(d, aes(sitio, cla)) +
+  geom_col() +
+  facet_wrap(vars(fecha))
+```
+
+Grafico mapa.
+
+```{webr-r}
+v <- vect("san_roque.geojson")
+
+plot(v, axes = FALSE, box = TRUE, border = "dodgerblue")
+```

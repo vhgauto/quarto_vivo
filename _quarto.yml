@@ -1,0 +1,8 @@
+project:
+  title: "quarto_vivo"
+  type: website
+  resources:
+    # - datos/caudales.csv         # archivos sueltos
+    - datos/*         # directorio
+  
+editor: source
